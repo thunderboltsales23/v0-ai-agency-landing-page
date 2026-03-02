@@ -43,12 +43,13 @@ function TerminalWindow() {
     if (!isInView) return
     let lineIdx = 0
     const interval = setInterval(() => {
-      if (lineIdx < terminalLines.length) {
-        setDisplayedLines((prev) => [...prev, terminalLines[lineIdx]])
-        lineIdx++
-      } else {
+      if (lineIdx >= terminalLines.length) {
         clearInterval(interval)
+        return
       }
+      const line = terminalLines[lineIdx]
+      lineIdx++
+      setDisplayedLines((prev) => [...prev, line])
     }, 400)
     return () => clearInterval(interval)
   }, [isInView])
